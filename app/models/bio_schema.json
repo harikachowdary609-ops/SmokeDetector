@@ -1,0 +1,84 @@
+{
+  "features": [
+    {
+      "name": "age",
+      "label": "Age",
+      "default": 40
+    },
+    {
+      "name": "height",
+      "label": "Height (cm)",
+      "default": 170
+    },
+    {
+      "name": "weight",
+      "label": "Weight (kg)",
+      "default": 70
+    },
+    {
+      "name": "waistline",
+      "label": "Waistline (cm)",
+      "default": 82
+    },
+    {
+      "name": "systolic",
+      "label": "Systolic Blood Pressure",
+      "default": 120
+    },
+    {
+      "name": "relaxation",
+      "label": "Diastolic Blood Pressure",
+      "default": 80
+    },
+    {
+      "name": "fasting_blood_sugar",
+      "label": "Fasting Blood Sugar",
+      "default": 95
+    },
+    {
+      "name": "cholesterol",
+      "label": "Cholesterol",
+      "default": 190
+    },
+    {
+      "name": "triglyceride",
+      "label": "Triglyceride",
+      "default": 120
+    },
+    {
+      "name": "hdl",
+      "label": "HDL",
+      "default": 55
+    },
+    {
+      "name": "ldl",
+      "label": "LDL",
+      "default": 110
+    },
+    {
+      "name": "hemoglobin",
+      "label": "Haemoglobin",
+      "default": 14
+    },
+    {
+      "name": "serum_creatinine",
+      "label": "Serum Creatinine",
+      "default": 0.9
+    },
+    {
+      "name": "sgot_ast",
+      "label": "SGOT / AST",
+      "default": 25
+    },
+    {
+      "name": "sgot_alt",
+      "label": "SGOT / ALT",
+      "default": 25
+    },
+    {
+      "name": "gamma_gtp",
+      "label": "Gamma-GTP",
+      "default": 30
+    }
+  ]
+}

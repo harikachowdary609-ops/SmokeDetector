@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • {{ app_name }}{% endblock %}
+{% block heading %}Research Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-badge">AI-POWERED RESEARCH PLATFORM</div>
+    <h2>Smarter smoker detection with visual and bio-signal intelligence.</h2>
+    <p>
+      A complete research interface for prediction, model monitoring,
+      audit history and cloud-ready deployment.
+    </p>
+    <div class="hero-actions">
+      <a class="button button-white" href="{{ url_for('main.image_prediction') }}">Analyse an Image</a>
+      <a class="button button-glass" href="{{ url_for('main.bio_prediction') }}">Enter Bio-Signals</a>
+    </div>
+    <div class="hero-meta">
+      <span><b>01</b> Image pathway</span>
+      <span><b>02</b> Bio-signal pathway</span>
+      <span><b>03</b> Audit-ready results</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="ai-panel">
+      <div class="ai-panel-head">
+        <span class="ai-mark">AI</span>
+        <div><strong>Prediction Engine</strong><small>Research inference service</small></div>
+      </div>
+
+      <div class="mini-chart">
+        <span style="height:30%"></span>
+        <span style="height:48%"></span>
+        <span style="height:38%"></span>
+        <span style="height:70%"></span>
+        <span style="height:58%"></span>
+        <span style="height:86%"></span>
+        <span style="height:76%"></span>
+      </div>
+
+      <div class="ai-result">
+        <span>Output classes</span>
+        <strong>Smoking / Not Smoking</strong>
+      </div>
+      <div class="ai-foot">Explainable • Traceable • Cloud Ready</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <div class="stat-icon">Σ</div>
+    <div><span>Total Predictions</span><strong>{{ stats.total }}</strong><small>Stored through {{ stats.backend }}</small></div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon">S</div>
+    <div><span>Smoking Outputs</span><strong>{{ stats.smoking }}</strong><small>{{ stats.smoking_rate }}% of recorded predictions</small></div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon">IMG</div>
+    <div><span>Image Analyses</span><strong>{{ stats.image_count }}</strong><small>Visual evidence pathway</small></div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon">BIO</div>
+    <div><span>Bio-Signal Analyses</span><strong>{{ stats.bio_count }}</strong><small>Structured evidence pathway</small></div>
+  </article>
+</section>
+
+<section class="grid-two">
+  <article class="panel">
+    <div class="panel-heading">
+      <div><span class="eyebrow">System Architecture</span><h3>End-to-end research workflow</h3></div>
+      <span class="tag tag-blue">Live</span>
+    </div>
+
+    <div class="workflow">
+      <div class="workflow-node"><b>1</b><span>Data Input</span></div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-node"><b>2</b><span>Preprocessing</span></div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-node"><b>3</b><span>Prediction</span></div>
+      <div class="workflow-arrow">→</div>
+      <div class="workflow-node"><b>4</b><span>Audit Store</span></div>
+    </div>
+
+    <p class="panel-copy">
+      Image and bio-signal inference remain separate because the public datasets
+      are not paired at participant level.
+    </p>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div><span class="eyebrow">Deployment Readiness</span><h3>Model & service status</h3></div>
+    </div>
+
+    <div class="status-list">
+      <div><span>Image prediction model</span><strong class="{{ 'good' if model_status.image_model_loaded else 'warning' }}">{{ "Loaded" if model_status.image_model_loaded else "Demo fallback" }}</strong></div>
+      <div><span>Bio-signal model</span><strong class="{{ 'good' if model_status.bio_model_loaded else 'warning' }}">{{ "Loaded" if model_status.bio_model_loaded else "Demo fallback" }}</strong></div>
+      <div><span>Prediction storage</span><strong class="good">{{ stats.backend|upper }}</strong></div>
+      <div><span>Render health endpoint</span><strong class="good">Available</strong></div>
+    </div>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div><span class="eyebrow">Audit Trail</span><h3>Recent prediction activity</h3></div>
+    <a class="button button-light button-small" href="{{ url_for('main.history') }}">View Full History</a>
+  </div>
+
+  {% if recent %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Timestamp</th><th>Pathway</th><th>Prediction</th><th>Probability</th><th>Model Source</th></tr>
+      </thead>
+      <tbody>
+        {% for row in recent %}
+        <tr>
+          <td>{{ row.created_at[:19].replace('T',' ') if row.created_at else '' }}</td>
+          <td><span class="tag tag-blue">{{ row.prediction_type }}</span></td>
+          <td><strong>{{ row.prediction }}</strong></td>
+          <td>{{ "%.1f"|format(row.smoking_probability * 100) }}%</td>
+          <td>{{ row.model_source }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">↗</div>
+    <strong>No prediction activity yet</strong>
+    <p>Run an image or bio-signal analysis and the audit trail will appear here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

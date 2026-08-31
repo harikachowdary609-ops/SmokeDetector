@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Prediction History • {{ app_name }}{% endblock %}
+{% block heading %}Prediction History{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="eyebrow">Audit & Traceability</span>
+    <h2>Review recorded inference activity</h2>
+    <p>Prediction history supports demonstration, traceability and research auditing without retaining raw uploaded images.</p>
+  </div>
+</section>
+
+<section class="stats-grid compact">
+  <article class="stat-card"><div class="stat-icon">Σ</div><div><span>Total</span><strong>{{ stats.total }}</strong></div></article>
+  <article class="stat-card"><div class="stat-icon">S</div><div><span>Smoking</span><strong>{{ stats.smoking }}</strong></div></article>
+  <article class="stat-card"><div class="stat-icon">N</div><div><span>Not Smoking</span><strong>{{ stats.not_smoking }}</strong></div></article>
+  <article class="stat-card"><div class="stat-icon">DB</div><div><span>Storage</span><strong class="small-strong">{{ stats.backend }}</strong></div></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div><span class="eyebrow">Prediction Log</span><h3>Inference events</h3></div>
+    <a class="button button-light button-small" href="{{ url_for('main.history_export') }}">Export CSV</a>
+  </div>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Timestamp</th><th>Pathway</th><th>Prediction</th><th>Probability</th><th>Confidence</th><th>Model</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.created_at[:19].replace('T',' ') if row.created_at else '' }}</td>
+          <td><span class="tag tag-blue">{{ row.prediction_type }}</span></td>
+          <td><strong>{{ row.prediction }}</strong></td>
+          <td>{{ "%.2f"|format(row.smoking_probability * 100) }}%</td>
+          <td>{{ "%.2f"|format(row.confidence * 100) }}%</td>
+          <td>{{ row.model_source }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state"><strong>No stored events</strong><p>Prediction activity will appear after the first analysis.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

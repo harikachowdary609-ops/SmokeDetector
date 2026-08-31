@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+uploads/*
+!uploads/.gitkeep
+data/*.db
+app/models/*.joblib
+app/models/*.keras
+app/models/*.h5
+.DS_Store

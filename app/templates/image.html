@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Image Analysis • {{ app_name }}{% endblock %}
+{% block heading %}Image Analysis{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="eyebrow">Computer Vision Pathway</span>
+    <h2>Analyse a smoking-related image</h2>
+    <p>Upload an image and the application will validate it, preprocess the visual input and generate a research prediction.</p>
+  </div>
+</section>
+
+<section class="grid-two align-start">
+  <article class="panel">
+    <div class="step-label">STEP 01</div>
+    <h3>Upload input image</h3>
+    <p class="panel-copy">Accepted formats are PNG, JPG, JPEG and WEBP. Files are removed after prediction.</p>
+
+    <form method="post" enctype="multipart/form-data" class="stack">
+      <label class="upload-zone" for="imageInput">
+        <input id="imageInput" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" required>
+        <div class="upload-symbol">↑</div>
+        <strong>Select image file</strong>
+        <span id="fileLabel">Click to browse or drag and drop</span>
+        <small>Maximum size is controlled by the application environment.</small>
+      </label>
+
+      <button class="button button-primary button-wide" type="submit">
+        Run Image Prediction
+      </button>
+    </form>
+  </article>
+
+  <article class="panel result-panel">
+    <div class="step-label">STEP 02</div>
+    <h3>Prediction result</h3>
+
+    {% if result %}
+      <div class="prediction-head">
+        <div class="prediction-label {{ 'positive' if result.prediction == 'Smoking' else 'negative' }}">
+          {{ result.prediction }}
+        </div>
+        <span class="tag tag-blue">{{ result.model_source }}</span>
+      </div>
+
+      <div class="confidence-card">
+        <div class="confidence-number">{{ "%.1f"|format(result.confidence * 100) }}%</div>
+        <span>Prediction confidence</span>
+        <div class="progress"><div style="width:{{ result.confidence * 100 }}%"></div></div>
+      </div>
+
+      <div class="detail-grid">
+        <div><span>Smoking probability</span><strong>{{ "%.2f"|format(result.smoking_probability * 100) }}%</strong></div>
+        <div><span>Input file</span><strong>{{ uploaded_name }}</strong></div>
+      </div>
+
+      <div class="research-note">
+        <b>Research interpretation</b>
+        <p>{{ result.disclaimer }}</p>
+      </div>
+    {% else %}
+      <div class="empty-state result-empty">
+        <div class="empty-icon">AI</div>
+        <strong>Awaiting an image</strong>
+        <p>Prediction class, probability, confidence and model source will appear here.</p>
+      </div>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

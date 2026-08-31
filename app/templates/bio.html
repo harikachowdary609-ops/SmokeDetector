@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Bio-Signal Analysis • {{ app_name }}{% endblock %}
+{% block heading %}Bio-Signal Analysis{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="eyebrow">Structured Data Pathway</span>
+    <h2>Predict smoking status from bio-signals</h2>
+    <p>Enter the structured health indicators expected by the model. The pathway predicts smoking status, not a visible smoking event.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div><span class="eyebrow">Input Measurements</span><h3>Health screening values</h3></div>
+    <span class="tag tag-blue">{{ schema.features|length }} fields</span>
+  </div>
+
+  <form method="post" class="form-grid">
+    {% for feature in schema.features %}
+    <label class="field">
+      <span>{{ feature.label }}</span>
+      <input type="number" step="any" name="{{ feature.name }}" value="{{ values.get(feature.name, feature.default) }}" required>
+    </label>
+    {% endfor %}
+
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Run Bio-Signal Prediction</button>
+      <button class="button button-light" type="reset">Reset Values</button>
+    </div>
+  </form>
+</section>
+
+{% if result %}
+<section class="panel">
+  <div class="panel-heading">
+    <div><span class="eyebrow">Prediction Output</span><h3>Structured model result</h3></div>
+    <span class="tag tag-blue">{{ result.model_source }}</span>
+  </div>
+
+  <div class="result-summary">
+    <div class="result-primary">
+      <span>Predicted class</span>
+      <div class="prediction-label {{ 'positive' if result.prediction == 'Smoking' else 'negative' }}">{{ result.prediction }}</div>
+    </div>
+    <div><span>Smoking probability</span><strong>{{ "%.2f"|format(result.smoking_probability * 100) }}%</strong></div>
+    <div><span>Confidence</span><strong>{{ "%.2f"|format(result.confidence * 100) }}%</strong></div>
+  </div>
+
+  <div class="research-note">
+    <b>Research interpretation</b>
+    <p>{{ result.disclaimer }}</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

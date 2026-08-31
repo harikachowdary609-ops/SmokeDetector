@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: harika-smoker-detection-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: smoker_detection
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: DEMO_MODE
+        value: "true"

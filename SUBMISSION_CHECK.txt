@@ -1,0 +1,32 @@
+Harika Mandati - SmokerDetect AI
+Submission package validation
+
+Python syntax compilation: PASSED
+Python files checked: 13
+HTML templates included: 8
+CSS files included: 1
+
+Included:
+- Flask application factory
+- Professional responsive blue/white UI
+- Image prediction workflow
+- Bio-signal prediction workflow
+- CSV batch prediction
+- Prediction history and export
+- MongoDB Atlas integration
+- SQLite local fallback
+- Render Blueprint configuration
+- Gunicorn production command
+- Health endpoint
+- Dataset download script
+- Image-model training script
+- Bio-signal training script
+- Sample CSV input
+- Unit-test source
+- Deployment guide
+- Responsible AI / ethics page
+
+Important:
+The application is runnable in DEMO_MODE=true before trained model artefacts
+are installed. Final dissertation results must come from trained model artefacts,
+not the demo fallback.

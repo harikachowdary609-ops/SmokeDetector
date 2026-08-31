@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5ed7">
+  <meta name="description" content="SmokerDetect AI research application by Harika Mandati.">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <script defer src="{{ url_for('static', filename='js/site.js') }}"></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">
+      <span class="brand-logo">SD</span>
+      <span class="brand-copy">
+        <strong>SmokerDetect</strong>
+        <small>Public Health AI</small>
+      </span>
+    </a>
+
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint == 'main.dashboard' }}" href="{{ url_for('main.dashboard') }}">
+        <span class="nav-icon">⌂</span><span>Dashboard</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint == 'main.image_prediction' }}" href="{{ url_for('main.image_prediction') }}">
+        <span class="nav-icon">▣</span><span>Image Analysis</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint == 'main.bio_prediction' }}" href="{{ url_for('main.bio_prediction') }}">
+        <span class="nav-icon">◇</span><span>Bio-Signal Analysis</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint == 'main.batch' }}" href="{{ url_for('main.batch') }}">
+        <span class="nav-icon">▤</span><span>Batch Prediction</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint == 'main.history' }}" href="{{ url_for('main.history') }}">
+        <span class="nav-icon">↺</span><span>Prediction History</span>
+      </a>
+      <a class="{{ 'active' if request.endpoint == 'main.about' }}" href="{{ url_for('main.about') }}">
+        <span class="nav-icon">i</span><span>Model & Ethics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="runtime-card">
+        <div class="runtime-head">
+          <span class="live-dot"></span>
+          <strong>{{ "Demo environment" if demo_mode else "Validated model" }}</strong>
+        </div>
+        <p>Academic research prototype. Predictions are not clinical diagnoses.</p>
+      </div>
+      <div class="student">
+        <span class="avatar">HM</span>
+        <div><strong>{{ student_name }}</strong><small>MSc Research Project</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+      <div>
+        <span class="top-kicker">Deep Learning Based Smoker Detection</span>
+        <h1>{% block heading %}Research Dashboard{% endblock %}</h1>
+      </div>
+      <div class="topbar-right">
+        <a class="status-button" href="{{ url_for('main.about') }}">
+          <span class="status-dot"></span>System Status
+        </a>
+      </div>
+    </header>
+
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <span>SmokerDetect AI • Research prototype</span>
+      <span>Harika Mandati</span>
+    </footer>
+  </section>
+</div>
+</body>
+</html>

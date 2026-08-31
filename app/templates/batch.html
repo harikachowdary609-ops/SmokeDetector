@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Batch Prediction • {{ app_name }}{% endblock %}
+{% block heading %}Batch Prediction{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="eyebrow">Dataset Processing</span>
+    <h2>Process multiple bio-signal records</h2>
+    <p>Upload a CSV with the required model fields. Prediction, probability and confidence columns are added automatically.</p>
+  </div>
+</section>
+
+<section class="grid-two align-start">
+  <article class="panel">
+    <div class="step-label">CSV INPUT</div>
+    <h3>Upload structured dataset</h3>
+
+    <form method="post" enctype="multipart/form-data" class="stack">
+      <label class="upload-zone">
+        <input name="csv_file" type="file" accept=".csv" required>
+        <div class="upload-symbol upload-symbol-text">CSV</div>
+        <strong>Select CSV dataset</strong>
+        <span>Processed temporarily for research inference</span>
+      </label>
+      <button class="button button-primary button-wide" type="submit">Process Dataset</button>
+    </form>
+  </article>
+
+  <article class="panel governance-card">
+    <span class="eyebrow">Data Governance</span>
+    <h3>Privacy-aware batch processing</h3>
+    <p>Use anonymised, consented or appropriately licensed records. Direct identifiers such as names, email addresses and patient numbers should be removed before upload.</p>
+    <div class="governance-line"><span>Temporary input handling</span><strong>Enabled</strong></div>
+    <div class="governance-line"><span>Direct identifiers required</span><strong>No</strong></div>
+    <div class="governance-line"><span>Clinical diagnosis</span><strong>No</strong></div>
+  </article>
+</section>
+
+{% if preview %}
+<section class="panel">
+  <div class="panel-heading">
+    <div><span class="eyebrow">Processed Output</span><h3>Result preview</h3></div>
+    <a class="button button-primary button-small" href="{{ url_for('main.batch_download', token=token) }}">Download Results CSV</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>{% for key in preview[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in preview %}
+        <tr>{% for value in row.values() %}<td>{{ value }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

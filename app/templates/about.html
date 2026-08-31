@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Model & Ethics • {{ app_name }}{% endblock %}
+{% block heading %}Model & Ethics{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="eyebrow">Responsible AI</span>
+    <h2>Model status, scientific limits and responsible use</h2>
+    <p>The application is designed as a research prototype with explicit boundaries around multimodal validity, privacy and interpretation.</p>
+  </div>
+</section>
+
+<section class="grid-two">
+  <article class="panel">
+    <div class="panel-heading"><div><span class="eyebrow">Deployment</span><h3>Current system status</h3></div></div>
+    <div class="status-list">
+      <div><span>Image model</span><strong>{{ "Installed" if model_status.image_model_loaded else "Demo fallback" }}</strong></div>
+      <div><span>Bio-signal model</span><strong>{{ "Installed" if model_status.bio_model_loaded else "Demo fallback" }}</strong></div>
+      <div><span>Storage backend</span><strong>{{ storage_backend }}</strong></div>
+      <div><span>Demo mode</span><strong>{{ model_status.demo_mode }}</strong></div>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading"><div><span class="eyebrow">Scientific Boundary</span><h3>Independent evidence pathways</h3></div></div>
+    <p class="panel-copy">
+      The image and bio-signal datasets describe different observations. The
+      deployed application therefore does not claim genuine participant-level
+      multimodal fusion.
+    </p>
+  </article>
+</section>
+
+<section class="panel prose">
+  <span class="eyebrow">Responsible Use</span>
+  <h3>Interpret predictions within the research scope</h3>
+  <p>
+    A Smoking prediction indicates that a model detected statistical or visual
+    patterns associated with its training target. It does not establish an
+    individual's medical diagnosis, nicotine dependence or complete smoking
+    history.
+  </p>
+  <p>
+    Real-world deployment would require external validation, formal ethics and
+    privacy review, authentication, access control, fairness analysis, retention
+    policies and human oversight.
+  </p>
+
+  <div class="ethics-grid">
+    <div><b>Privacy</b><span>Temporary image processing and minimal audit data.</span></div>
+    <div><b>Fairness</b><span>Subgroup performance requires additional validated metadata.</span></div>
+    <div><b>Human oversight</b><span>No autonomous punitive or clinical decisions.</span></div>
+  </div>
+</section>
+{% endblock %}
